@@ -1,0 +1,32 @@
+
+restaurant_id,name,city,cuisine,address,latitude,longitude,phone,website,rating,rating_source,review_count,featured,verification_source,last_verified
+
+DS001,Haveli Restaurant,Lahore,Pakistani,2170 Food Street Fort Road Walled City Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS002,Andaaz Restaurant,Lahore,Pakistani,2189-A Fort Road Walled City Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS003,Spice Bazaar,Lahore,Pakistani,T-01 Tipu Road Gulberg Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS004,Butt Karahi,Lahore,Pakistani,Lakshmi Chowk McLeod Road Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS005,Waris Nihari,Lahore,Pakistani,7 Abkari Road Urdu Bazar Anarkali Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS006,Muhammadi Nihari House,Lahore,Pakistani,Mozang Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS007,Bundu Khan,Lahore,Pakistani,1 Liberty Market Gulberg III Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS008,Salt'n Pepper Village,Lahore,Pakistani,B-103 MM Alam Road Gulberg III Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+DS009,Khan Baba Restaurant,Lahore,Pakistani,Chauburji Chowk Sanda Lahore,,,,,,,,1,Lahore Eatery 2026 guide,
+
+DS010,Butt Karahi by Usman Tahir,Islamabad,Pakistani,F-10 Markaz Islamabad,,,,,,,,1,Mulk Islamabad Desi Restaurant Guide 2026,
+DS011,The Lambsters,Islamabad,Pakistani,I-8 Markaz Islamabad,,,,,,,,1,Mulk Islamabad Desi Restaurant Guide 2026,
+DS012,Tandoori Restaurant,Islamabad,Pakistani,Faisal Town Islamabad,,,,,,,,1,Mulk Islamabad Desi Restaurant Guide 2026,
+DS013,Zaviya Restaurant,Islamabad,Pakistani,H-13 Islamabad,,,,,,,,1,Mulk Islamabad Desi Restaurant Guide 2026,
+DS014,Khyber Shinwari Restaurant,Islamabad,Pakistani,G-10 Markaz Islamabad,,,,,,,,1,Mulk Islamabad Desi Restaurant Guide 2026,
+DS015,Dilli Darwaza The Nihari Shop,Islamabad,Pakistani,F-8 Islamabad,,,,,,,,1,Mulk Islamabad Desi Restaurant Guide 2026,
+DS016,Des Pardes,Islamabad,Pakistani,Saidpur Village Islamabad,,,,,,,,1,Islamabad restaurant guide 2026,
+DS017,Usmania Restaurant,Islamabad,Pakistani,Blue Area Islamabad,,,,,,,,1,Islamabad restaurant guide 2026,
+DS018,Bar B Q Tonight,Islamabad,Pakistani,Blue Area Islamabad,,,,,,,,1,Islamabad restaurant guide 2026,
+
+DS019,Kolachi Restaurant,Karachi,Pakistani,Ocean Towers Clifton Karachi,,,,,,,,1,Karachi restaurant guide,
+DS020,BBQ Tonight,Karachi,Pakistani,Clifton Karachi,,,,,,,,1,Karachi restaurant guide,
+DS021,Kababjees,Karachi,Pakistani,Do Darya Karachi,,,,,,,,1,Karachi restaurant guide,
+DS022,Zahid Nihari,Karachi,Pakistani,Saddar Karachi,,,,,,,,1,Karachi restaurant guide,
+DS023,Malik Nihari,Karachi,Pakistani,Burns Road Karachi,,,,,,,,1,Karachi restaurant guide,
+DS024,Lal Qila Restaurant,Karachi,Pakistani,Shahrah e Faisal Karachi,,,,,,,,1,Karachi restaurant guide,
+DS025,Dua Restaurant,Karachi,Pakistani,Clifton Karachi,,,,,,,,1,Karachi restaurant guide,
+DS026,Shaikh Abdul Ghaffar Kabab House,Karachi,Pakistani,PECHS Karachi,,,,,,,,1,Karachi restaurant guide,
+DS027,Foods Inn,Karachi,Pakistani,Sindhi Muslim Cooperative Housing Society Karachi,,,,,,,,1,Karachi restaurant guide,

@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DineSphere | AI Recommendations</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f7f0;
+            color: #183f2d;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #183f2d;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px #0000000c;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        label {
+            display: block;
+            margin-top: 22px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        select {
+            border: 1px solid #d8dfd8;
+            background: white;
+        }
+
+        button {
+            margin-top: 28px;
+            border: none;
+            background: #183f2d;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #286344;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #26734d;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .panel {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>DineSphere 🍽️</h2>
+    <a href="/">Home</a>
+</header>
+
+<div class="container">
+
+    <div class="panel">
+
+        <h1>AI Restaurant Picks</h1>
+
+        <p>
+            Discover restaurants based on your city and cuisine preferences.
+        </p>
+
+        <form action="/recommendations" method="GET">
+
+            <label for="city">Select Your City</label>
+
+            <select name="city" id="city" required>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Quetta">Quetta</option>
+                <option value="Multan">Multan</option>
+                <option value="Faisalabad">Faisalabad</option>
+                <option value="Sialkot">Sialkot</option>
+                <option value="Gujranwala">Gujranwala</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Abbottabad">Abbottabad</option>
+            </select>
+
+            <label for="cuisine">Preferred Cuisine</label>
+
+            <select name="cuisine" id="cuisine" required>
+                <option value="Pakistani">Pakistani</option>
+                <option value="Italian">Italian</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Turkish">Turkish</option>
+                <option value="Spanish">Spanish</option>
+                <option value="Fast Food">Fast Food</option>
+            </select>
+
+            <button type="submit">
+                Find My Recommendations
+            </button>
+
+        </form>
+
+        <a class="back" href="/">← Back to homepage</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

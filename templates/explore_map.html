@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DineSphere | Explore Map</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f6ef;
+            color: #24332d;
+        }
+
+        nav {
+            background: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e9e9df;
+        }
+
+        .logo {
+            color: #173f35;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #a4ad72;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #405047;
+            margin-left: 22px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .page {
+            padding: 38px 6%;
+        }
+
+        .eyebrow {
+            color: #899766;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #173f35;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #78827b;
+            margin-bottom: 25px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 17px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            height: 45px;
+            padding: 0 14px;
+            border: 1px solid #e1e5dc;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 190px;
+        }
+
+        select {
+            min-width: 150px;
+        }
+
+        button {
+            min-height: 45px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 8px;
+            background: #173f35;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #285b4d;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .route-panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e9e9df;
+        }
+
+        .route-panel h2 {
+            color: #173f35;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .route-description {
+            color: #78827b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .route-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .route-controls select {
+            min-width: 170px;
+        }
+
+        .route-status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f3f6ef;
+            color: #405047;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .route-status.error {
+            background: #fff0ed;
+            color: #a33c2c;
+        }
+
+        .route-status.success {
+            background: #e7eee8;
+            color: #173f35;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 20px;
+        }
+
+        .results-panel {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 550px;
+        }
+
+        .results-header {
+            padding: 20px;
+            border-bottom: 1px solid #edf0e9;
+        }
+
+        .results-header h2 {
+            color: #173f35;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        #resultCount {
+            color: #78827b;
+            font-size: 13px;
+        }
+
+        #restaurantList {
+            max-height: 490px;
+            overflow-y: auto;
+        }
+
+        .restaurant-card {
+            padding: 17px 20px;
+            border-bottom: 1px solid #edf0e9;
+            cursor: pointer;
+        }
+
+        .restaurant-card:hover {
+            background: #f3f6ef;
+        }
+
+        .restaurant-card h3 {
+            color: #173f35;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .restaurant-card p {
+            color: #78827b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 9px;
+            padding: 5px 9px;
+            background: #e7eee8;
+            color: #173f35;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        #restaurantMap {
+            height: 550px;
+            width: 100%;
+            border-radius: 12px;
+            z-index: 1;
+        }
+
+        .message {
+            padding: 25px 20px;
+            text-align: center;
+            color: #78827b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #78827b;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            #restaurantMap {
+                height: 430px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/" class="logo">Dine<span>Sphere</span></a>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/discover">Discover</a>
+        <a href="/assistant">AI Assistant</a>
+    </div>
+</nav>
+
+<main class="page">
+
+    <div class="eyebrow">DISCOVER PLACES TO EAT</div>
+
+    <h1>Explore Restaurants on Map</h1>
+
+    <p class="subtitle">
+        Find restaurants across Pakistan and explore their locations.
+    </p>
+
+    <section class="toolbar">
+
+        <input
+            type="text"
+            id="mapSearch"
+            placeholder="Search restaurant or cuisine..."
+        >
+
+        <select id="cityFilter">
+            <option>Islamabad</option>
+            <option>Rawalpindi</option>
+            <option>Lahore</option>
+            <option>Karachi</option>
+            <option>Peshawar</option>
+            <option>Quetta</option>
+            <option>Multan</option>
+            <option>Faisalabad</option>
+            <option>Sialkot</option>
+            <option>Gujranwala</option>
+            <option>Hyderabad</option>
+            <option>Abbottabad</option>
+        </select>
+
+        <select id="cuisineFilter">
+            <option value="">All cuisines</option>
+            <option value="Pakistani">Pakistani</option>
+            <option value="Italian">Italian</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Fast Food">Fast Food</option>
+            <option value="BBQ">BBQ</option>
+            <option value="Cafe">Cafe</option>
+        </select>
+
+        <button id="searchMap">Search</button>
+
+    </section>
+
+    <!-- ROUTE FINDER -->
+
+    <section class="route-panel">
+
+        <h2>Smart Route Finder</h2>
+
+        <p class="route-description">
+            Select two locations directly on the map to calculate a road route.
+            First choose your starting point, then your destination.
+        </p>
+
+        <div class="route-controls">
+
+            <button id="selectStart">
+                Select Starting Point
+            </button>
+
+            <button id="selectDestination">
+                Select Destination
+            </button>
+
+            <select id="algorithmFilter">
+                <option value="astar">A* Search</option>
+                <option value="bfs">Breadth-First Search (BFS)</option>
+                <option value="dfs">Depth-First Search (DFS)</option>
+            </select>
+
+            <button id="calculateRoute">
+                Calculate Route
+            </button>
+
+            <button id="clearRoute">
+                Clear Route
+            </button>
+
+        </div>
+
+        <div id="routeStatus" class="route-status">
+            Select a starting point to begin.
+        </div>
+
+    </section>
+
+    <section class="content">
+
+        <div class="results-panel">
+
+            <div class="results-header">
+                <h2>Restaurant Locations</h2>
+                <p id="resultCount">Loading restaurants...</p>
+            </div>
+
+            <div id="restaurantList">
+                <div class="message">
+                    Loading restaurant locations...
+                </div>
+            </div>
+
+        </div>
+
+        <div id="restaurantMap"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 DineSphere. Discover food, explore places.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const map = L.map("restaurantMap").setView(
+        [33.6844, 73.0479], 12
+    );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    const markers = L.layerGroup().addTo(map);
+    const routeMarkers = L.layerGroup().addTo(map);
+
+    let routeLine = null;
+    let allRestaurants = [];
+
+    let startPoint = null;
+    let destinationPoint = null;
+    let selectionMode = null;
+
+    const searchInput = document.getElementById("mapSearch");
+    const cityFilter = document.getElementById("cityFilter");
+    const cuisineFilter = document.getElementById("cuisineFilter");
+    const searchButton = document.getElementById("searchMap");
+
+    const restaurantList = document.getElementById("restaurantList");
+    const resultCount = document.getElementById("resultCount");
+
+    const selectStartButton = document.getElementById("selectStart");
+    const selectDestinationButton =
+        document.getElementById("selectDestination");
+
+    const calculateRouteButton =
+        document.getElementById("calculateRoute");
+
+    const clearRouteButton =
+        document.getElementById("clearRoute");
+
+    const algorithmFilter =
+        document.getElementById("algorithmFilter");
+
+    const routeStatus =
+        document.getElementById("routeStatus");
+
+    function showMessage(message) {
+        restaurantList.replaceChildren();
+
+        const div = document.createElement("div");
+        div.className = "message";
+        div.textContent = message;
+
+        restaurantList.appendChild(div);
+    }
+
+    function setRouteStatus(message, type = "") {
+        routeStatus.textContent = message;
+        routeStatus.className = "route-status " + type;
+    }
+
+    function renderRestaurants() {
+
+        markers.clearLayers();
+        restaurantList.replaceChildren();
+
+        const cuisine = cuisineFilter.value.toLowerCase();
+
+        const filtered = allRestaurants.filter(function (restaurant) {
+            if (!cuisine) return true;
+
+            return (restaurant.cuisine || "").toLowerCase()
+                .includes(cuisine) ||
+                (restaurant.category || "").toLowerCase()
+                .includes(cuisine);
+        });
+
+        resultCount.textContent =
+            filtered.length + " restaurant locations found";
+
+        if (filtered.length === 0) {
+            showMessage("No matching restaurants found. Try another search.");
+            return;
+        }
+
+        const bounds = [];
+
+        filtered.forEach(function (restaurant) {
+
+            const lat = Number(restaurant.latitude);
+            const lon = Number(restaurant.longitude);
+
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+            const marker = L.marker([lat, lon]).addTo(markers);
+
+            const popup = document.createElement("div");
+
+            const title = document.createElement("strong");
+            title.textContent = restaurant.name || "Restaurant";
+
+            const details = document.createElement("p");
+            details.textContent =
+                (restaurant.cuisine || "Cuisine not specified") +
+                " · " + (restaurant.city || "");
+
+            popup.append(title, details);
+            marker.bindPopup(popup);
+
+            const card = document.createElement("div");
+            card.className = "restaurant-card";
+
+            const name = document.createElement("h3");
+            name.textContent = restaurant.name || "Restaurant";
+
+            const food = document.createElement("p");
+            food.textContent =
+                "Cuisine: " + (restaurant.cuisine || "Not specified");
+
+            const address = document.createElement("p");
+            address.textContent = restaurant.address || "";
+
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = restaurant.category || "Restaurant";
+
+            card.append(name, food, address, tag);
+
+            card.addEventListener("click", function () {
+                map.setView([lat, lon], 16);
+                marker.openPopup();
+            });
+
+            restaurantList.appendChild(card);
+            bounds.push([lat, lon]);
+        });
+
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, {
+                padding: [35, 35],
+                maxZoom: 14
+            });
+        }
+    }
+
+    async function loadRestaurants() {
+
+        const city = cityFilter.value;
+        const query = searchInput.value.trim();
+
+        resultCount.textContent = "Searching...";
+        showMessage("Finding restaurant locations. Please wait...");
+
+        try {
+
+            const params = new URLSearchParams({
+                city: city,
+                q: query
+            });
+
+            const response = await fetch(
+                "/api/map-restaurants?" + params.toString()
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load restaurant data.");
+            }
+
+            const data = await response.json();
+
+            allRestaurants = Array.isArray(data)
+                ? data
+                : (data.restaurants || []);
+
+            renderRestaurants();
+
+        } catch (error) {
+
+            console.error(error);
+
+            resultCount.textContent = "Unable to load results";
+
+            showMessage(
+                "Could not load restaurant data. Check your server and try again."
+            );
+        }
+    }
+
+    function clearRouteDisplay() {
+        if (routeLine) {
+            map.removeLayer(routeLine);
+            routeLine = null;
+        }
+
+        routeMarkers.clearLayers();
+    }
+
+    function addRoutePoint(point, label, color) {
+
+        const marker = L.circleMarker(
+            [point.lat, point.lon],
+            {
+                radius: 9,
+                color: color,
+                fillColor: color,
+                fillOpacity: 1,
+                weight: 3
+            }
+        );
+
+        marker.bindPopup(label);
+        marker.addTo(routeMarkers);
+    }
+
+    function updateRouteMarkers() {
+
+        routeMarkers.clearLayers();
+
+        if (startPoint) {
+            addRoutePoint(
+                startPoint,
+                "Starting Point",
+                "#16834a"
+            );
+        }
+
+        if (destinationPoint) {
+            addRoutePoint(
+                destinationPoint,
+                "Destination",
+                "#d64a3b"
+            );
+        }
+    }
+
+    function selectMapPoint(event) {
+
+        if (!selectionMode) return;
+
+        const point = {
+            lat: event.latlng.lat,
+            lon: event.latlng.lng
+        };
+
+        clearRouteDisplay();
+
+        if (selectionMode === "start") {
+
+            startPoint = point;
+
+            setRouteStatus(
+                "Starting point selected. Now select your destination."
+            );
+
+            selectionMode = null;
+
+        } else if (selectionMode === "destination") {
+
+            destinationPoint = point;
+
+            setRouteStatus(
+                "Destination selected. Choose an algorithm and calculate your route."
+            );
+
+            selectionMode = null;
+        }
+
+        updateRouteMarkers();
+    }
+
+    map.on("click", selectMapPoint);
+
+    selectStartButton.addEventListener("click", function () {
+
+        selectionMode = "start";
+
+        setRouteStatus(
+            "Click anywhere on the map to select your starting point."
+        );
+    });
+
+    selectDestinationButton.addEventListener("click", function () {
+
+        selectionMode = "destination";
+
+        setRouteStatus(
+            "Click anywhere on the map to select your destination."
+        );
+    });
+
+    calculateRouteButton.addEventListener("click", async function () {
+
+        if (!startPoint || !destinationPoint) {
+            setRouteStatus(
+                "Please select both a starting point and a destination.",
+                "error"
+            );
+            return;
+        }
+
+        const algorithm = algorithmFilter.value;
+
+        calculateRouteButton.disabled = true;
+        calculateRouteButton.textContent = "Calculating...";
+
+        setRouteStatus(
+            "Calculating road route using " + algorithm.toUpperCase() + "..."
+        );
+
+        clearRouteDisplay();
+        updateRouteMarkers();
+
+        try {
+
+            const response = await fetch("/api/find-route", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    city: cityFilter.value,
+
+                    algorithm: algorithm,
+
+                    start_lat: startPoint.lat,
+                    start_lon: startPoint.lon,
+
+                    end_lat: destinationPoint.lat,
+                    end_lon: destinationPoint.lon
+
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Route calculation failed."
+                );
+            }
+
+            const route = data.route;
+
+            if (!route || !Array.isArray(route.path) ||
+                route.path.length < 2) {
+                throw new Error("The server returned an invalid route.");
+            }
+
+            routeLine = L.polyline(route.path, {
+
+                color: "#c49a58",
+                weight: 6,
+                opacity: 0.9,
+                lineJoin: "round"
+
+            }).addTo(map);
+
+            const bounds = L.latLngBounds(route.path);
+            map.fitBounds(bounds, { padding: [45, 45] });
+
+            const distanceKm =
+                (route.total_distance_meters / 1000).toFixed(2);
+
+            setRouteStatus(
+                "Route calculated successfully! Algorithm: " +
+                route.algorithm +
+                " | Distance: " + distanceKm +
+                " km | Nodes in path: " + route.nodes_visited_in_path,
+                "success"
+            );
+
+        } catch (error) {
+
+            console.error("Route error:", error);
+
+            setRouteStatus(
+                error.message || "Unable to calculate route.",
+                "error"
+            );
+
+        } finally {
+
+            calculateRouteButton.disabled = false;
+            calculateRouteButton.textContent = "Calculate Route";
+        }
+    });
+
+    clearRouteButton.addEventListener("click", function () {
+
+        startPoint = null;
+        destinationPoint = null;
+        selectionMode = null;
+
+        clearRouteDisplay();
+
+        setRouteStatus(
+            "Route cleared. Select a new starting point to begin."
+        );
+    });
+
+    searchButton.addEventListener("click", loadRestaurants);
+
+    searchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") loadRestaurants();
+    });
+
+    cityFilter.addEventListener("change", function () {
+
+        startPoint = null;
+        destinationPoint = null;
+        selectionMode = null;
+
+        clearRouteDisplay();
+
+        setRouteStatus(
+            "City changed. Select new route locations on the map."
+        );
+
+        loadRestaurants();
+    });
+
+    cuisineFilter.addEventListener("change", renderRestaurants);
+
+    loadRestaurants();
+
+});
+</script>
+
+</body>
+</html>

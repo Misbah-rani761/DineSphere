@@ -1,0 +1,338 @@
+
+Set-Location "D:\Dine Sphere"
+
+@'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DineSphere | Discover Your Next Favourite</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">DS</span>
+            Dine<span>Sphere.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#discover">Discover</a>
+            <a href="#cuisines">Cuisines</a>
+            <a href="#map">Explore Map</a>
+            <a href="#ai">AI Picks</a>
+        </nav>
+
+        <a href="#discover" class="nav-button">Find Restaurants -></a>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span></span> YOUR FOOD DISCOVERY DESTINATION
+                </div>
+
+                <h1>
+                    Every city has<br>
+                    a flavour. <em>Find yours.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Discover amazing restaurants, explore world cuisines
+                    and find your next unforgettable dining experience
+                    across Pakistan.
+                </p>
+
+                <!-- SEARCH BOX -->
+                <div class="search-panel">
+
+                    <div class="search-field">
+                        <label>YOUR LOCATION</label>
+                        <select id="citySearch">
+                            <option value="Islamabad">Islamabad</option>
+                            <option value="Rawalpindi">Rawalpindi</option>
+                            <option value="Lahore">Lahore</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="Peshawar">Peshawar</option>
+                            <option value="Quetta">Quetta</option>
+                            <option value="Multan">Multan</option>
+                            <option value="Faisalabad">Faisalabad</option>
+                            <option value="Sialkot">Sialkot</option>
+                            <option value="Gujranwala">Gujranwala</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Abbottabad">Abbottabad</option>
+                        </select>
+                    </div>
+
+                    <div class="search-divider"></div>
+
+                    <div class="search-field restaurant-field">
+                        <label>WHAT ARE YOU CRAVING?</label>
+                        <input
+                            type="text"
+                            id="restaurantSearch"
+                            placeholder="Restaurant name or cuisine..."
+                        >
+                    </div>
+
+                    <button class="search-button" id="searchButton">
+                        Search <span>-></span>
+                    </button>
+
+                </div>
+
+                <div class="popular-searches">
+                    <span>Popular:</span>
+                    <button class="quick-search" data-query="Pakistani">Pakistani</button>
+                    <button class="quick-search" data-query="Italian">Italian</button>
+                    <button class="quick-search" data-query="Chinese">Chinese</button>
+                    <button class="quick-search" data-query="Fast Food">Fast Food</button>
+                </div>
+
+            </div>
+
+            <div class="hero-image-area">
+                <div class="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
+                        alt="Beautiful restaurant dining experience"
+                    >
+                </div>
+
+                <div class="floating-card">
+                    <span class="floating-icon">NEW</span>
+                    <div>
+                        <strong>Explore new flavours</strong>
+                        <p>Your next favourite place awaits.</p>
+                    </div>
+                </div>
+
+                <div class="image-label">GOOD FOOD. GREAT EXPERIENCES.</div>
+            </div>
+
+        </section>
+
+
+        <!-- DISCOVERY INTRO -->
+        <section class="intro-section" id="discover">
+
+            <div>
+                <div class="eyebrow">DISCOVER SOMETHING DELICIOUS</div>
+                <h2>Find places worth<br>coming back to.</h2>
+            </div>
+
+            <p>
+                From local favourites to international dining,
+                explore restaurants that match your taste and mood.
+            </p>
+
+        </section>
+
+
+        <!-- RESTAURANT FEATURE CARDS -->
+        <section class="restaurant-section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">HANDPICKED EXPERIENCES</div>
+                    <h2>Explore restaurants</h2>
+                </div>
+
+                <a href="#discover" class="text-link">Explore all restaurants -></a>
+            </div>
+
+            <div class="restaurant-grid">
+
+                <article class="restaurant-card">
+                    <div class="card-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5"
+                            alt="Restaurant dining"
+                        >
+                        <span class="card-tag">Local favourites</span>
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Pakistani Dining</h3>
+                            <p>Traditional flavours and local favourites</p>
+                        </div>
+                        <span class="card-arrow">-></span>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="card-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1551183053-bf91a1d81141"
+                            alt="Italian cuisine"
+                        >
+                        <span class="card-tag">International</span>
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Italian Cuisine</h3>
+                            <p>Discover pasta, pizza and more</p>
+                        </div>
+                        <span class="card-arrow">-></span>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="card-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1563245372-f21724e3856d"
+                            alt="Asian cuisine"
+                        >
+                        <span class="card-tag">Explore Asia</span>
+                    </div>
+                    <div class="card-info">
+                        <div>
+                            <h3>Asian Flavours</h3>
+                            <p>Explore exciting Asian food cultures</p>
+                        </div>
+                        <span class="card-arrow">-></span>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUISINES -->
+        <section class="cuisine-section" id="cuisines">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">A WORLD OF FLAVOURS</div>
+                    <h2>Explore by cuisine</h2>
+                </div>
+                <p>What sounds delicious today?</p>
+            </div>
+
+            <div class="cuisine-grid">
+
+                <button class="cuisine-item" data-query="Pakistani">
+                    <span>PK</span>
+                    <strong>Pakistani</strong>
+                </button>
+
+                <button class="cuisine-item" data-query="Italian">
+                    <span>IT</span>
+                    <strong>Italian</strong>
+                </button>
+
+                <button class="cuisine-item" data-query="Chinese">
+                    <span>CN</span>
+                    <strong>Chinese</strong>
+                </button>
+
+                <button class="cuisine-item" data-query="Turkish">
+                    <span>TR</span>
+                    <strong>Turkish</strong>
+                </button>
+
+                <button class="cuisine-item" data-query="Spanish">
+                    <span>ES</span>
+                    <strong>Spanish</strong>
+                </button>
+
+                <button class="cuisine-item" data-query="Fast Food">
+                    <span>FF</span>
+                    <strong>Fast Food</strong>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAP SECTION -->
+        <section class="map-section" id="map">
+
+            <div class="map-content">
+                <div class="eyebrow">DISCOVER PLACES NEAR YOU</div>
+                <h2>Your next meal<br>is just around<br>the corner.</h2>
+                <p>
+                    Explore restaurant locations, discover new places
+                    and navigate your city's food scene with our
+                    interactive restaurant map.
+                </p>
+                <button class="primary-button" id="mapButton">
+                    Explore Restaurant Map ->
+                </button>
+            </div>
+
+            <div class="map-visual">
+                <div class="map-placeholder">
+                    <span class="map-symbol">MAP</span>
+                    <h3>Explore restaurants on the map</h3>
+                    <p>Choose a city and discover mapped places.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- AI SECTION -->
+        <section class="ai-section" id="ai">
+
+            <div class="ai-decoration">DS</div>
+
+            <div class="eyebrow">SMARTER FOOD DISCOVERY</div>
+            <h2>Not sure what to eat?<br><em>Let AI inspire you.</em></h2>
+
+            <p>
+                Tell us your preferred city and cuisine.
+                Discover restaurant suggestions based on your preferences.
+            </p>
+
+            <button class="ai-button" id="aiButton">
+                Discover My Food Match ->
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">DS</span>
+                Dine<span>Sphere.</span>
+            </a>
+
+            <p>Discover. Explore. Savour.</p>
+
+            <div class="footer-bottom">
+                <span>Copyright 2026 DineSphere. All rights reserved.</span>
+                <span>Made for food explorers in Pakistan.</span>
+            </div>
+
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+'@ | Set-Content .\templates\index.html -Encoding UTF8
+
+Write-Host "SUCCESS: English homepage saved."

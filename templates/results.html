@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DineSphere | Restaurant Discovery</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f7f0;
+            color: #183f2d;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 18px 6%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #00000008;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: #183f2d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 35px 6%;
+        }
+
+        .search-panel {
+            background: white;
+            padding: 15px;
+            border-radius: 14px;
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            box-shadow: 0 3px 15px #0000000c;
+        }
+
+        .search-panel input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #dce5dc;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        .search-panel button {
+            background: #26734d;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-panel button:hover {
+            background: #183f2d;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .restaurant-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 650px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .restaurant {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #0000000c;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        .restaurant:hover {
+            border-color: #26734d;
+            transform: translateY(-2px);
+        }
+
+        .restaurant h3 {
+            margin: 0 0 12px;
+        }
+
+        .restaurant p {
+            color: #66756b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .category {
+            display: inline-block;
+            background: #eaf3eb;
+            color: #26734d;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        #map {
+            height: 650px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px #0000000c;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #26734d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            #map {
+                height: 400px;
+            }
+
+            .search-panel {
+                flex-direction: column;
+            }
+
+            .search-panel button {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>DineSphere</h2>
+    <a href="/">Home</a>
+</header>
+
+<div class="container">
+
+    <h1>Restaurants in {{ city }}</h1>
+
+    <p>
+        {% if query %}
+            Search results for "{{ query }}"
+        {% else %}
+            Explore restaurants in {{ city }}
+        {% endif %}
+    </p>
+
+    <form class="search-panel" action="/discover" method="GET">
+        <input type="hidden" name="city" value="{{ city }}">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search restaurant, cuisine or category..."
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <h3>{{ restaurants|length }} places found</h3>
+
+    <div class="content">
+
+        <div class="restaurant-list">
+
+            {% for restaurant in restaurants %}
+
+            <div class="restaurant" data-index="{{ loop.index0 }}">
+
+                <h3>{{ restaurant.name }}</h3>
+
+                <span class="category">
+                    {{ restaurant.category|default("Restaurant", true) }}
+                </span>
+
+                <p>
+                    Location: {{ restaurant.address|default("Address unavailable", true) }}
+                </p>
+
+                <p>
+                    Cuisine: {{ restaurant.cuisine|default("Not specified", true) }}
+                </p>
+
+                <p>Source: OpenStreetMap</p>
+
+                {% if restaurant.website %}
+                    <p>
+                        Website:
+                        <a href="{{ restaurant.website }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Visit website
+                        </a>
+                    </p>
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No matching restaurants found</h3>
+                <p>
+                    Try another restaurant name, cuisine or category.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div id="map"></div>
+
+    </div>
+
+    <a class="back" href="/">Back to homepage</a>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script id="restaurant-data" type="application/json">
+{{ restaurants | tojson }}
+</script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const restaurants = JSON.parse(
+        document.getElementById("restaurant-data").textContent
+    );
+
+    const city = {{ city | tojson }};
+
+    const cityCenters = {
+        "Islamabad": [33.6844, 73.0479],
+        "Rawalpindi": [33.5651, 73.0169],
+        "Lahore": [31.5204, 74.3587],
+        "Karachi": [24.8607, 67.0011],
+        "Peshawar": [34.0151, 71.5249],
+        "Multan": [30.1575, 71.5249],
+        "Faisalabad": [31.4504, 73.1350],
+        "Quetta": [30.1798, 66.9750],
+        "Sialkot": [32.4945, 74.5229],
+        "Hyderabad": [25.3960, 68.3578]
+    };
+
+    const center = cityCenters[city] || [30.3753, 69.3451];
+
+    const map = L.map("map").setView(center, 12);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors",
+            maxZoom: 19
+        }
+    ).addTo(map);
+
+    const markers = [];
+
+    restaurants.forEach(function (restaurant, index) {
+
+        const lat = Number(restaurant.latitude);
+        const lon = Number(restaurant.longitude);
+
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+            return;
+        }
+
+        const marker = L.marker([lat, lon]).addTo(map);
+
+        const popupContent = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = restaurant.name || "Restaurant";
+
+        const details = document.createElement("p");
+        details.textContent =
+            (restaurant.cuisine || "Cuisine not specified") +
+            " | " + (restaurant.category || "Restaurant");
+
+        popupContent.appendChild(title);
+        popupContent.appendChild(details);
+
+        marker.bindPopup(popupContent);
+
+        markers[index] = marker;
+    });
+
+    const validMarkers = markers.filter(Boolean);
+
+    if (validMarkers.length > 0) {
+        const group = L.featureGroup(validMarkers);
+        map.fitBounds(group.getBounds().pad(0.15));
+    }
+
+    document.querySelectorAll(".restaurant").forEach(function (card) {
+
+        card.addEventListener("click", function (event) {
+
+            if (event.target.closest("a")) {
+                return;
+            }
+
+            const index = Number(card.dataset.index);
+            const marker = markers[index];
+
+            if (marker) {
+                map.setView(marker.getLatLng(), 16);
+                marker.openPopup();
+            }
+
+        });
+
+    });
+
+    setTimeout(function () {
+        map.invalidateSize();
+    }, 200);
+
+});
+
+</script>
+
+</body>
+</html>
